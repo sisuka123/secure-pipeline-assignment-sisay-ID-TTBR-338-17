@@ -2,7 +2,7 @@
   "name": "secure-pipeline-assignment-sisay-id-ttbr-338-17",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "app.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -17,30 +17,8 @@
   "bugs": {
     "url": "https://github.com/sisuka123/secure-pipeline-assignment-sisay-ID-TTBR-338-17/issues"
   },
-  "homepage": "https://github.com/sisuka123/secure-pipeline-assignment-sisay-ID-TTBR-338-17#readme"
+  "homepage": "https://github.com/sisuka123/secure-pipeline-assignment-sisay-ID-TTBR-338-17#readme",
+  "dependencies": {
+    "lodash": "^4.18.1"
+  }
 }
-cat > .github/workflows/security.yml <<'EOF'
-name: Security Pipeline
-on:
-  pull_request:
-    branches: [ main ]
-permissions:
-  contents: read
-  pull-requests: write
-
-jobs:
-  gitleaks:
-    name: Gitleaks Secret Scan
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-EOF
-
-git add .
-git commit -m "Add project and secret scanning"
-git push origin main
